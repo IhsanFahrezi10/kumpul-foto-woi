@@ -1,0 +1,360 @@
+﻿:root {
+  --baseplate-bg: #1A1C20;
+  --brick-surface: #23272E;
+  --brick-border: #363B44;
+  --roblox-blue: #00A2FF;
+  --roblox-green: #00B06F;
+  --roblox-red: #E2231A;
+  --robux-gold: #F5CD30;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--baseplate-bg);
+  overflow-x: hidden;
+  touch-action: manipulation;
+  transition: background-color 0.25s ease;
+}
+
+/* iPhone Notch & Bottom Bar Safe Areas */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.font-roblox {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-display {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Hide horizontal scrollbar on mobile filter chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Molded ABS Plastic Studded Baseplate (Dark Studio Default) */
+.roblox-baseplate {
+  background-color: #1A1C20;
+  background-image:
+    radial-gradient(circle at 14px 13px, rgba(255, 255, 255, 0.06) 4px, transparent 4.5px),
+    radial-gradient(circle at 14px 15.5px, rgba(0, 0, 0, 0.65) 4px, transparent 4.8px);
+  background-size: 28px 28px;
+}
+
+/* Classic Roblox Green Baseplate Toggle Mode */
+body.baseplate-classic {
+  background-color: #1A3324;
+  background-image:
+    radial-gradient(circle at 14px 13px, rgba(134, 239, 172, 0.11) 4px, transparent 4.5px),
+    radial-gradient(circle at 14px 15.5px, rgba(5, 20, 12, 0.65) 4px, transparent 4.8px);
+  background-size: 28px 28px;
+}
+
+/* Roblox CoreGui Translucent Pill */
+.coregui-pill {
+  background-color: rgba(25, 27, 31, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 3px 0 #0B0C0E;
+}
+
+/* Molded 3D Roblox Brick Card */
+.brick-card {
+  background-color: var(--brick-surface);
+  border-top: 2px solid rgba(255, 255, 255, 0.12);
+  border-left: 1.5px solid var(--brick-border);
+  border-right: 1.5px solid var(--brick-border);
+  border-bottom: 6px solid #0E1013;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+
+/* 5-Star Mythic Limited-U Gold Brick Highlight */
+.mythic-card {
+  border-top-color: #FFE57F;
+  border-left-color: rgba(245, 205, 48, 0.85);
+  border-right-color: rgba(245, 205, 48, 0.85);
+  border-bottom-color: #8F6D05;
+  box-shadow: 0 0 0 1px rgba(245, 205, 48, 0.4), 0 12px 30px rgba(245, 205, 48, 0.18);
+}
+
+/* Tactile 3D Beveled Brick Buttons */
+.blox-btn {
+  border-top: 2px solid rgba(255, 255, 255, 0.22);
+  border-bottom-width: 5px;
+  transition: transform 0.07s ease, filter 0.14s ease, background-color 0.14s ease;
+  user-select: none;
+}
+
+.blox-btn:hover {
+  filter: brightness(1.07);
+}
+
+.blox-btn:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+/* SpawnLocation Brick Pad */
+.spawn-pad {
+  background-color: #21252C;
+  border: 2.5px dashed #4B525E;
+  border-bottom: 6px solid #0E1013;
+  transition: all 0.18s ease;
+}
+
+.spawn-pad:hover,
+.spawn-pad.drag-over,
+.spawn-pad:active {
+  border-color: #00A2FF;
+  background-color: #252B34;
+}
+
+/* Plastic Stud Dots inside Spawn Brick */
+.stud-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #393F49;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1.5px solid #121418;
+}
+
+/* Classic Roblox In-Game Chat Bubble */
+.roblox-chat-box {
+  background-color: rgba(14, 16, 19, 0.82);
+  border: 1.5px solid #363B44;
+  border-left: 3px solid #00A2FF;
+}
+
+/* Overhead Roblox Character Chat Bubble */
+.roblox-overhead-bubble {
+  background-color: rgba(17, 19, 23, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ========================================================= */
+/* ANIMATED ROBLOX R6 CHARACTERS (GPU-Accelerated 60fps)     */
+/* ========================================================= */
+
+/* Patrol movement across screen width */
+@keyframes patrolMove {
+  0% {
+    left: 2%;
+  }
+  48% {
+    left: calc(100% - 118px);
+  }
+  50% {
+    left: calc(100% - 118px);
+  }
+  98% {
+    left: 2%;
+  }
+  100% {
+    left: 2%;
+  }
+}
+
+/* Flip character direction cleanly at patrol turnaround */
+@keyframes patrolFlip {
+  0%, 48.5% {
+    transform: scaleX(1);
+  }
+  50%, 98.5% {
+    transform: scaleX(-1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Keep overhead text readable even when avatar flips */
+@keyframes bubbleUnflip {
+  0%, 48.5% {
+    transform: scaleX(1);
+  }
+  50%, 98.5% {
+    transform: scaleX(-1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.noob-patrol-track {
+  animation: patrolMove 16s linear infinite;
+  will-change: left;
+}
+
+.noob-flip-wrap {
+  animation: patrolFlip 16s steps(1, end) infinite;
+}
+
+.noob-flip-wrap .roblox-overhead-bubble {
+  animation: bubbleUnflip 16s steps(1, end) infinite;
+}
+
+/* R6 Blocky Limb Swing */
+@keyframes swingForward {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes swingBackward {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+.limb-swing-a {
+  transform-origin: 50% 10%;
+  animation: swingForward 0.55s ease-in-out infinite;
+}
+
+.limb-swing-b {
+  transform-origin: 50% 10%;
+  animation: swingBackward 0.55s ease-in-out infinite;
+}
+
+/* Walking Vertical Step Bob */
+@keyframes walkBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.avatar-body-bob {
+  animation: walkBob 0.275s ease-in-out infinite;
+}
+
+/* Idle Obby Bounce for Companion Avatar */
+@keyframes idleObbyBounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.avatar-idle-bounce {
+  animation: idleObbyBounce 1.4s ease-in-out infinite;
+}
+
+/* Friendly Waving Arm */
+@keyframes waveHand {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
+}
+
+.arm-wave {
+  transform-origin: 85% 85%;
+  animation: waveHand 0.9s ease-in-out infinite;
+}
+
+/* Jump reaction when user taps character or uploads photo */
+@keyframes robloxJump {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-22px) scale(1.08); }
+  70% { transform: translateY(-4px) scale(0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.avatar-jumping {
+  animation: robloxJump 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Role Switcher */
+.role-tab {
+  color: #9CA3AF;
+}
+
+.role-tab.active {
+  background-color: #00A2FF;
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 #006BA8;
+}
+
+/* Filter Chips */
+.filter-chip {
+  background-color: #16181D;
+  color: #9CA3AF;
+  border: 1.5px solid #32363E;
+  transition: all 0.15s ease;
+}
+
+.filter-chip.active {
+  background-color: #00A2FF;
+  color: #FFFFFF;
+  border-color: #00A2FF;
+}
+
+/* Interactive Star Rating */
+.star-btn {
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.12s ease;
+}
+
+.star-btn:active {
+  transform: scale(1.3);
+}
+
+/* Platform Gamepass Pills */
+.platform-pill {
+  border: 1.5px solid #363B44;
+  border-bottom-width: 3px;
+  background-color: #16181D;
+  color: #9CA3AF;
+  transition: all 0.14s ease;
+}
+
+.platform-pill.selected-tiktok {
+  background-color: rgba(255, 64, 129, 0.18);
+  border-color: #FF4081;
+  color: #FF80AB;
+}
+
+.platform-pill.selected-ig {
+  background-color: rgba(245, 205, 48, 0.18);
+  border-color: #F5CD30;
+  color: #FFE57F;
+}
+
+.platform-pill.selected-wa {
+  background-color: rgba(0, 176, 111, 0.18);
+  border-color: #00B06F;
+  color: #69F0AE;
+}
+
+.platform-pill.selected-gatekeep {
+  background-color: rgba(0, 162, 255, 0.18);
+  border-color: #00A2FF;
+  color: #80D8FF;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
