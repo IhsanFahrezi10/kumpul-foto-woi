@@ -46,7 +46,7 @@
 
   const QUICK_COMMENTS = ["Fix wajib post IG!", "Cocok buat JJ TikTok", "Lighting-nya menang banyak", "Buat SW WA cakep ini", "Agak blur dikit, skip dulu"];
 
-  const NOOB_LINES = ["Halo Cinn! 👋", "mehh upload cepatt!", "Drop yang paling kece!", "Admin lagi mantau 👀", "Gas setor semua!"];
+  const NOOB_LINES = ["Hawoo! 👋", "mehh upload cepatt!", "Drop yang paling kece!", "Admin lagi mantau 👀", "Gas setor semua!"];
 
   const BUDDY_LINES = ["5⭐ = Mythic!", "IG / TikTok / WA?", "Ayo isi Backpack!", "Cakep semua nih ✨", "Noob lagi patroli~"];
 
